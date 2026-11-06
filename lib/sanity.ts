@@ -42,11 +42,14 @@ export interface SanityClientLogo {
 }
 
 // ---- Requêtes ----
-const realisationsQuery = `*[_type == "realisation"] | order(coalesce(order, 999) asc, _createdAt desc){
+// L'ordre vient du glisser-déposer dans le Studio (champ `orderRank`).
+// Replis : ancien champ numérique `order`, puis date de création.
+// `"zzzz"` renvoie les fiches encore sans rang en fin de liste.
+const realisationsQuery = `*[_type == "realisation"] | order(coalesce(orderRank, "zzzz") asc, coalesce(order, 999) asc, _createdAt desc){
   _id, title, category, desc, images
 }`
 
-const clientsQuery = `*[_type == "clientLogo"] | order(coalesce(order, 999) asc, _createdAt desc){
+const clientsQuery = `*[_type == "clientLogo"] | order(coalesce(orderRank, "zzzz") asc, coalesce(order, 999) asc, _createdAt desc){
   _id, name, orientation, logo
 }`
 
