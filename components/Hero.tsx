@@ -11,7 +11,7 @@ import { useTranslations } from '@/lib/useTranslations'
 // `pos` = point focal (objectPosition) pour garder l'élément clé visible.
 const serviceImages: { src: string; pos?: string }[] = [
   { src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920&q=80' }, // conférences
-  { src: '/hero/stands.webp' }, // stands d'expositions (réelle A²)
+  { src: '/hero/stands.webp', pos: '60% 45%' }, // stands d'expositions — stand ONDA / SILA (réalisation A²)
   { src: '/hero/impression.webp', pos: '50% 34%' }, // impression & communication (réelle A² — imprimante HP grand format)
   { src: '/hero/signaletique.webp', pos: '78% 34%' }, // supports & signalétique — cadre l'unipole à droite
   { src: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1920&q=80' }, // branding
