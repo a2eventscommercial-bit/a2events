@@ -217,14 +217,14 @@ export default function RealisationsPage() {
               className="bg-neutral-950 border border-neutral-900 max-w-4xl w-full max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Main image */}
-              <div className="relative h-72 sm:h-96">
+              {/* Main image — `contain` : la photo est montrée entière, jamais rognée */}
+              <div className="relative h-[40vh] sm:h-[55vh] min-h-[16rem] bg-black">
                 <Image
                   src={selectedProject.images[activeImage]}
                   alt={selectedProject.title}
                   fill
-                  className="object-cover"
-                  sizes="100vw"
+                  className="object-contain"
+                  sizes="(max-width: 896px) 100vw, 896px"
                 />
                 <button
                   onClick={() => setSelectedProject(null)}
@@ -235,7 +235,7 @@ export default function RealisationsPage() {
               </div>
 
               {/* Thumbnails */}
-              <div className="flex gap-2 p-4 overflow-x-auto">
+              <div className="flex gap-2 p-4 overflow-x-auto hide-scrollbar">
                 {selectedProject.images.map((img, i) => (
                   <div
                     key={i}
